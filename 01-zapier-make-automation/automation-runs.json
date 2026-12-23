@@ -1,0 +1,27 @@
+[
+  {
+    "runId": "run_6ccd31bd",
+    "startedAt": "2026-12-23T12:30:39.288Z",
+    "completedAt": "2026-12-23T12:30:39.322Z",
+    "appsConnected": ["Typeform", "Google Sheets", "Slack", "Gmail"],
+    "totalSteps": 5,
+    "status": "completed",
+    "steps": [
+      {"step":1,"app":"Typeform (Trigger)","action":"Watch New Form Response","status":"success","output":{"fullName":"Maya Lin","email":"maya.lin@acme.io","company":"Acme Cloud","budget":8500,"interest":"Workflow Automation"}},
+      {"step":2,"app":"Formatter / Code Step","action":"Normalize Email & Calculate Lead Score","status":"success","output":{"leadId":"LD-MY042DVC","submittedAt":"2026-12-23T12:30:39.288Z","fullName":"Maya Lin","normalizedEmail":"maya.lin@acme.io","company":"Acme Cloud","budget":8500,"interest":"Workflow Automation","leadScore":"High"}},
+      {"step":3,"app":"Google Sheets","action":"Add Row to \"Leads\" Sheet","status":"success","delivery":"local-ledger","output":{"sheetName":"Leads","row":["LD-MY042DVC","2026-12-23T12:30:39.288Z","Maya Lin","maya.lin@acme.io","Acme Cloud",8500,"High"]}},
+      {"step":4,"app":"Slack","action":"Send Channel Message (#sales-leads)","status":"success","delivery":"simulated","output":{"channel":"#sales-leads","text":"New *High* Lead (LD-MY042DVC): *Maya Lin* from *Acme Cloud* | Budget: $8,500 | maya.lin@acme.io"}},
+      {"step":5,"app":"Gmail","action":"Send Confirmation Email","status":"success","delivery":"outbox-logged","output":{"to":"maya.lin@acme.io","subject":"Thanks for reaching out, Maya Lin! [LD-MY042DVC]","body":"Hi Maya Lin,\n\nThank you for contacting us regarding Workflow Automation for Acme Cloud.\nYour inquiry (LD-MY042DVC) has been logged with High priority. A specialist will reply within 1 business day.\n\nBest regards,\nSkillNexis Automation Team"}}
+    ]
+  },
+  {
+    "runId":"run_df2b8329","startedAt":"2026-12-23T12:27:11.082Z","completedAt":"2026-12-23T12:27:11.094Z","appsConnected":["Typeform","Google Sheets","Slack","Gmail"],"totalSteps":5,"status":"completed",
+    "steps":[
+      {"step":1,"app":"Typeform (Trigger)","action":"Watch New Form Response","status":"success","output":{"fullName":"Elena Vance","email":"ELENA@Example.com","company":"Vance Labs","budget":12000,"interest":"Workflow Automation"}},
+      {"step":2,"app":"Formatter / Code Step","action":"Normalize Email & Calculate Lead Score","status":"success","output":{"leadId":"LD-MY03XX7V","submittedAt":"2026-12-23T12:27:11.082Z","fullName":"Elena Vance","normalizedEmail":"elena@example.com","company":"Vance Labs","budget":12000,"interest":"Workflow Automation","leadScore":"High"}},
+      {"step":3,"app":"Google Sheets","action":"Add Row to \"Leads\" Sheet","status":"success","delivery":"local-ledger","output":{"sheetName":"Leads","row":["LD-MY03XX7V","2026-12-23T12:27:11.082Z","Elena Vance","elena@example.com","Vance Labs",12000,"High"]}},
+      {"step":4,"app":"Slack","action":"Send Channel Message (#sales-leads)","status":"success","delivery":"simulated","output":{"channel":"#sales-leads","text":"New *High* Lead (LD-MY03XX7V): *Elena Vance* from *Vance Labs* | Budget: $12,000 | elena@example.com"}},
+      {"step":5,"app":"Gmail","action":"Send Confirmation Email","status":"success","delivery":"outbox-logged","output":{"to":"elena@example.com","subject":"Thanks for reaching out, Elena Vance! [LD-MY03XX7V]","body":"Hi Elena Vance,\n\nThank you for contacting us regarding Workflow Automation for Vance Labs.\nYour inquiry (LD-MY03XX7V) has been logged with High priority. A specialist will reply within 1 business day.\n\nBest regards,\nSkillNexis Automation Team"}}
+    ]
+  }
+]

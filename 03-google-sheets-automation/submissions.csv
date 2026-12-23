@@ -1,0 +1,3 @@
+submissionId,timestamp,name,email,category,urgency,priority,slaHours,status,message
+"SUB-157EEFD8","2026-12-23T12:30:47.835Z","Jordan Taylor","jordan@example.com","Technical Support","Normal","P3 - Normal","24","New","Need help configuring webhook sync for our CRM sheet."
+"SUB-41BC6F45","2026-12-23T12:27:11.101Z","Test User","test-1798028831101@example.com","Billing","Critical","P1 - Urgent","2","New","Double invoice charge"

@@ -1,0 +1,18 @@
+{
+  "botId": "skillnexis-faq-botpress",
+  "version": "12.x / Cloud Compatible",
+  "nlu": {
+    "intents": [
+      {"name":"faq_greeting","utterances":["hi","hello","hey","good morning","is anyone there"]},
+      {"name":"faq_pricing","utterances":["pricing","how much does it cost","plans","free tier","pro plan"]},
+      {"name":"faq_hours","utterances":["support hours","when are you open","weekends","timezone"]},
+      {"name":"faq_refund_policy","utterances":["refund","money back","cancel subscription","refund policy"]},
+      {"name":"faq_password_reset","utterances":["forgot password","reset password","cant login","locked out"]},
+      {"name":"faq_shipping_delivery","utterances":["where is my order","shipping time","track package","delivery"]},
+      {"name":"faq_payment_methods","utterances":["payment methods","paypal","credit card","invoice","wire transfer"]},
+      {"name":"faq_integrations","utterances":["integrations","zapier","make","google sheets","slack","api"]},
+      {"name":"faq_security_privacy","utterances":["security","gdpr","soc2","encryption","privacy"]},
+      {"name":"faq_contact_human","utterances":["talk to human","live agent","escalate","representative"]}
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workflow Automation &amp; Chatbots Suite</title>
+  <style>
+    :root{--bg:#0f172a;--card:#1e293b;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--accent-2:#818cf8;--ok:#34d399}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+    header{padding:1.5rem 2rem;border-bottom:1px solid var(--border);background:linear-gradient(135deg,#0f172a,#1e1b4b)}
+    header h1{margin:0;font-size:1.5rem}header p{margin:.25rem 0 0;color:var(--muted);font-size:.95rem}
+    nav{display:flex;gap:.5rem;padding:1rem 2rem;border-bottom:1px solid var(--border);flex-wrap:wrap}
+    .tab-btn{background:var(--card);color:var(--text);border:1px solid var(--border);padding:.55rem 1rem;border-radius:8px;cursor:pointer;font-weight:600}
+    .tab-btn.active{background:var(--accent);color:#0f172a;border-color:var(--accent)}
+    main{max-width:1100px;margin:1.5rem auto;padding:0 1.5rem 3rem}.panel{display:none}.panel.active{display:block}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1.25rem}
+    h2{margin-top:0;font-size:1.2rem;color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+    label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.25rem}
+    input,select,textarea{width:100%;padding:.6rem .75rem;border-radius:8px;border:1px solid var(--border);background:#0f172a;color:var(--text);margin-bottom:.75rem;font-family:inherit}
+    button.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0f172a;border:0;padding:.65rem 1.2rem;border-radius:8px;font-weight:700;cursor:pointer}
+    button.secondary,.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:.5rem .9rem;border-radius:8px;cursor:pointer;font-weight:600}
+    pre{background:#020617;border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;font-size:.85rem;color:#cbd5e1}
+    .chat-box{max-height:260px;overflow-y:auto;background:#020617;border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:1rem}
+    .msg{margin-bottom:.75rem}.msg.user{color:var(--accent)}.msg.bot{color:var(--ok)}
+  </style>
+</head>
+<body>
+<header><h1>Workflow Automation &amp; Chatbots Suite</h1><p>Interactive console for all 5 automation, chatbot, Google Sheets, PDF AI, and customer support modules</p></header>
+<nav>
+<button class="tab-btn active" onclick="showTab('tab1',this)">1. 5-Step Zapier/Make</button><button class="tab-btn" onclick="showTab('tab2',this)">2. 10-Intent FAQ Bot</button><button class="tab-btn" onclick="showTab('tab3',this)">3. Google Sheets Forms</button><button class="tab-btn" onclick="showTab('tab4',this)">4. AI PDF Classifier</button><button class="tab-btn" onclick="showTab('tab5',this)">5. Support System</button>
+</nav>
+<main>
+<section id="tab1" class="panel active"><div class="card"><h2>5-Step Zapier / Make Automation (Typeform → Transform → Google Sheets → Slack → Gmail)</h2><div class="grid">
+<div><label>Full Name</label><input id="zName" value="Maya Lin"></div><div><label>Email</label><input id="zEmail" value="maya.lin@acme.io"></div><div><label>Company</label><input id="zCompany" value="Acme Cloud"></div><div><label>Budget ($)</label><input id="zBudget" type="number" value="8500"></div></div><button class="primary" onclick="runZap()">Run 5-Step Automation</button></div><div class="card"><h2>Execution Trace</h2><pre id="zOutput">Click Run to execute all 5 steps...</pre></div></section>
+<section id="tab2" class="panel"><div class="card"><h2>10-Intent FAQ Chatbot (Dialogflow / Botpress Compatible)</h2><div id="faqChat" class="chat-box"><div class="msg bot"><strong>Bot:</strong> Hi! Ask me about pricing, hours, refunds, password reset, shipping, payment methods, integrations, security, or human support.</div></div><div style="display:flex;gap:.5rem"><input id="faqInput" placeholder="Type a question, e.g. How much does the pro plan cost?" style="margin:0"><button class="primary" onclick="sendFaq()">Send</button></div></div></section>
+<section id="tab3" class="panel"><div class="card"><h2>Google Sheets Form Submission Automation</h2><div class="grid">
+<div><label>Name</label><input id="sName" value="Jordan Taylor"></div><div><label>Email</label><input id="sEmail" value="jordan@example.com"></div><div><label>Category</label><select id="sCat"><option>Technical Support</option><option>Billing</option><option>Partnership</option><option>General</option></select></div><div><label>Urgency</label><select id="sUrg"><option>Normal</option><option>High</option><option>Critical</option></select></div></div><label>Message</label><textarea id="sMsg" rows="2">Need help configuring webhook sync for our CRM sheet.</textarea><button class="primary" onclick="submitSheetForm()">Submit to Sheet Workflow</button></div><div class="card"><h2>Processed Row &amp; Sheet Summary</h2><pre id="sOutput">Submit a form to see output...</pre></div></section>
+<section id="tab4" class="panel"><div class="card"><h2>AI PDF Document Classifier</h2><p style="color:var(--muted);margin-top:0">Upload a PDF or download a generated sample PDF to test extraction and topic classification.</p><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem"><a class="secondary" href="/api/pdf/sample?type=invoice" target="_blank">Download Sample Invoice PDF</a><a class="secondary" href="/api/pdf/sample?type=contract" target="_blank">Download Sample Contract PDF</a><a class="secondary" href="/api/pdf/sample?type=technical" target="_blank">Download Sample Tech Spec PDF</a></div><label>Upload PDF File</label><input id="pdfFile" type="file" accept=".pdf,application/pdf"><button class="primary" onclick="classifyPdf()">Classify Uploaded PDF</button></div><div class="card"><h2>Classification Result</h2><pre id="pOutput">Upload a PDF to classify its topic...</pre></div></section>
+<section id="tab5" class="panel"><div class="card"><h2>Automated Customer Support System</h2><div class="grid"><div><label>Customer Name</label><input id="cName" value="Sam Patel"></div><div><label>Customer Email</label><input id="cEmail" value="sam.patel@example.com"></div></div><label>Support Query</label><input id="cMsg" value="How do I reset my password?" placeholder="Try a password reset or urgent production outage"><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="primary" onclick="sendSupport()">Send Support Query</button><button class="secondary" onclick="genReport()">Generate Daily Summary Report</button></div></div><div class="card"><h2>Support Response, Escalation &amp; Report Output</h2><pre id="cOutput">Send a query or generate a report...</pre></div></section>
+</main>
+<script>
+function showTab(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active');}
+async function post(url,data){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});return r.json();}
+async function runZap(){const data=await post('/api/automation/run',{fullName:zName.value,email:zEmail.value,company:zCompany.value,budget:Number(zBudget.value)});zOutput.textContent=JSON.stringify(data,null,2);}
+async function sendFaq(){const text=faqInput.value.trim();if(!text)return;faqChat.innerHTML+=`<div class="msg user"><strong>You:</strong> ${text}</div>`;faqInput.value='';const data=await post('/api/chatbot/message',{message:text});faqChat.innerHTML+=`<div class="msg bot"><strong>Bot [${data.displayName} | ${(data.confidence*100).toFixed(0)}%]:</strong> ${data.response}</div>`;faqChat.scrollTop=faqChat.scrollHeight;}
+async function submitSheetForm(){const data=await post('/api/sheets/submit',{name:sName.value,email:sEmail.value,category:sCat.value,urgency:sUrg.value,message:sMsg.value,allowDuplicate:true});sOutput.textContent=JSON.stringify(data,null,2);}
+async function classifyPdf(){const file=pdfFile.files[0];if(!file){alert('Please select a PDF file first.');return;}const bytes=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);const data=await post('/api/pdf/classify',{filename:file.name,base64:btoa(binary)});pOutput.textContent=JSON.stringify(data,null,2);}
+async function sendSupport(){const data=await post('/api/support/query',{userName:cName.value,userEmail:cEmail.value,message:cMsg.value});cOutput.textContent=JSON.stringify(data,null,2);}
+async function genReport(){const data=await post('/api/support/daily-report',{});cOutput.textContent=JSON.stringify(data,null,2);}
+</script>
+</body>
+</html>

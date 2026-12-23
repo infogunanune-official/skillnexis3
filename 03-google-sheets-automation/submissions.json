@@ -1,0 +1,4 @@
+[
+  {"submissionId":"SUB-157EEFD8","timestamp":"2026-12-23T12:30:47.835Z","name":"Jordan Taylor","email":"jordan@example.com","category":"Technical Support","urgency":"Normal","priority":"P3 - Normal","slaHours":24,"status":"New","message":"Need help configuring webhook sync for our CRM sheet.","confirmationEmailSent":true,"teamAlertSent":false},
+  {"submissionId":"SUB-41BC6F45","timestamp":"2026-12-23T12:27:11.101Z","name":"Test User","email":"test-1798028831101@example.com","category":"Billing","urgency":"Critical","priority":"P1 - Urgent","slaHours":2,"status":"New","message":"Double invoice charge","confirmationEmailSent":true,"teamAlertSent":true}
+]

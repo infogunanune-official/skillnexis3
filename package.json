@@ -1,0 +1,22 @@
+{
+  "name": "skillnexis-workflow-automation-chatbots",
+  "version": "1.0.0",
+  "description": "5-part Workflow Automation & Chatbots suite: 5-step Zapier/Make automation, 10-intent Dialogflow/Botpress FAQ chatbot, Google Sheets form automation, AI PDF document classifier, and Automated Customer Support System.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/all.test.js"
+  },
+  "keywords": [
+    "automation",
+    "zapier",
+    "make",
+    "chatbot",
+    "dialogflow",
+    "botpress",
+    "google-sheets",
+    "pdf-classifier",
+    "customer-support"
+  ],
+  "license": "MIT"
+}
